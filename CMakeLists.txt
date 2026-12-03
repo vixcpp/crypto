@@ -203,6 +203,18 @@ else()
 
 endif()
 
+# Static OpenSSL builds on Windows reference Winsock and certificate-store
+# APIs from libcrypto. Propagate those platform libraries through the crypto
+# target so every consumer (including tools that do not also link vix::requests)
+# receives the complete link interface.
+if (WIN32 AND VIX_OPENSSL_TARGETS)
+  if (CRYPTO_SOURCES)
+    target_link_libraries(vix_crypto PUBLIC ws2_32 crypt32)
+  else()
+    target_link_libraries(vix_crypto INTERFACE ws2_32 crypt32)
+  endif()
+endif()
+
 if (VIX_OPENSSL_TARGETS)
   set_property(TARGET vix_crypto PROPERTY VIX_REQUIRES_OPENSSL ON)
 else()
