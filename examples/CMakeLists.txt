@@ -33,8 +33,9 @@ function(vix_crypto_example name)
     target_link_libraries(${name} PRIVATE vix_warnings)
   endif()
 
-  if (VIX_ENABLE_SANITIZERS AND TARGET vix_sanitizers)
-    target_link_libraries(${name} PRIVATE vix_sanitizers)
+  if (VIX_ENABLE_SANITIZERS AND NOT MSVC)
+    target_compile_options(${name} PRIVATE -fno-omit-frame-pointer -fsanitize=address,undefined)
+    target_link_options(${name} PRIVATE -fsanitize=address,undefined)
   endif()
 endfunction()
 

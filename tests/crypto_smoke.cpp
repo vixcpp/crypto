@@ -172,6 +172,14 @@ namespace
 
 int main()
 {
+#if defined(VIX_CRYPTO_HAS_OPENSSL) && VIX_CRYPTO_HAS_OPENSSL == 0
+  std::array<std::uint8_t, 32> digest{};
+  const auto unavailable = sha256("crypto-smoke-test", digest);
+  if (unavailable.ok() || unavailable.error().code != ErrorCode::provider_unavailable)
+    return 1;
+  std::cout << "[crypto] unavailable provider: OK\n";
+  return 0;
+#else
   if (int r = test_random(); r != 0)
     return r;
   if (int r = test_hash(); r != 0)
@@ -187,4 +195,5 @@ int main()
 
   std::cout << "[crypto] smoke tests: OK\n";
   return 0;
+#endif
 }

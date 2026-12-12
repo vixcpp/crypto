@@ -137,7 +137,7 @@ if (VIX_ENABLE_SANITIZERS AND NOT MSVC)
     -fno-omit-frame-pointer
     -fsanitize=address,undefined
   )
-  target_link_options(vix_crypto PRIVATE
+  target_link_options(vix_crypto INTERFACE
     -fsanitize=address,undefined
   )
 endif()
