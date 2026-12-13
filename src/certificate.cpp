@@ -127,7 +127,7 @@ namespace vix::crypto
     using X509Ptr = std::unique_ptr<X509, X509Deleter>;
     using BioPtr = std::unique_ptr<BIO, BioDeleter>;
 
-    std::string x509_name_to_string(X509_NAME *name)
+    std::string x509_name_to_string(const X509_NAME *name)
     {
       if (name == nullptr)
         return {};
